@@ -1,14 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="rd-top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="rd-sub" id="rdMeta">Loading the board…</p>
+  </div>
+  <div class="rd-legend" id="rdLegend"></div>
+</header>
+
+<section class="rd-spot" id="rdSpot" aria-label="Top 10 spotlight"></section>
+
+<section class="rd-tools">
+  <input id="rdQuery" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="rdChain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <select id="rdCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+  <label class="rd-check"><input id="rdWatchOnly" type="checkbox"> Watchlist only</label>
+  <label class="rd-check"><input id="rdLiveOnly" type="checkbox"> Live token only</label>
+  <select id="rdSort" aria-label="Sort the board">
+    <option value="value">Sort: implied value</option>
+    <option value="score">Sort: score</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="name">Sort: name</option>
+  </select>
+  <button id="rdCopy" type="button">Copy visible rows</button>
+</section>
+
+<main>
+  <table class="rd-board">
+    <thead>
+      <tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="score">Score</th>
+        <th data-sort="tvl">TVL</th>
+        <th data-sort="growth">7d</th>
+        <th data-sort="value">Implied value</th>
+        <th>Chains</th>
+      </tr>
+    </thead>
+    <tbody id="rdBody"></tbody>
+  </table>
+  <p class="rd-count" id="rdCount"></p>
+</main>
+
+<section class="rd-detail" id="rdDetail" hidden></section>
+
+<section class="rd-sandbox" id="rdSandbox">
+  <h2>Model sandbox</h2>
+  <p>Move the weights and the board re-ranks itself from the snapshot's own figures. Nothing here changes the shipped board.</p>
+  <div class="rd-sliders">
+    <label>Size <input id="rdWSize" type="range" min="0" max="100" value="40"> <span id="rdWSizeVal">40</span></label>
+    <label>Growth <input id="rdWGrowth" type="range" min="0" max="100" value="25"> <span id="rdWGrowthVal">25</span></label>
+    <label>Age <input id="rdWAge" type="range" min="0" max="100" value="20"> <span id="rdWAgeVal">20</span></label>
+    <label>Breadth <input id="rdWBreadth" type="range" min="0" max="100" value="15"> <span id="rdWBreadthVal">15</span></label>
+  </div>
+  <div class="rd-sandbox-actions">
+    <button id="rdApplyWeights" type="button">Re-rank the board</button>
+    <button id="rdResetWeights" type="button">Reset weights</button>
+    <span id="rdSandboxNote"></span>
+  </div>
+</section>
+
+<footer class="rd-foot">
+  <p>Implied value is this radar's own claim: TVL times a multiple that grows with the score. A protocol is said to record no token, never to have none. Live-token rows are set apart — farm what they ship next, not the token that already trades.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
